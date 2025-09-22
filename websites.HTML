@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="font-awesome.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/materialize/1.0.0/css/materialize.min.css">
+    <link rel="stylesheet" href="font-awesome-4.7.0/css/font-awesome.min.css">
+    <link rel="stylesheet" href="style.css">
+    <title>Movie Store</title>
+</head>
+<body>
+    <header>
+        <img class="logo" src="image/logo.png" alt="Logo">
+        <ul class="nav">
+            <li><a href="index.html" target="_self">Home</a></li>
+            <li><a href="movie.html" target="_self">Movie</a></li>
+            <li><a href="#" target="_self">Webseries</a></li>
+            <li><a href="hollywood.html" target="_self">Hollywood</a></li>
+            <li><a href="marvel.html">Marvel</a></li>
+        </ul>
+        <div class="search">
+            <input type="text" id="searchInput" placeholder="Search movies...">
+            <i class="fa fa-search" aria-hidden="true"></i>
+        </div>
+        <div class="icon-cart" onclick="toggleCart()">
+            <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24">
+                <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                    d="M4 4h1.5L8 16m0 0h8m-8 0a2 2 0 1 0 0 4 2 2 0 0 0 0-4Zm8 0a2 2 0 1 0 0 4 2 2 0 0 0 0-4Zm.75-3H7.5M11 7H6.312M17 4v6m-3-3h6" />
+            </svg>
+            <span id="cart-count">0</span>
+        </div>
+    </header>
+
+    <section class="movie-section">
+        <h2>TOP WEBSERIES THIS WEEK</h2>
+        <div class="movie-row">
+            <div class="movie-card" data-title="Sacred Games">
+                <a href="javascript:void(0);" onclick="showTrailer('trailer-sacred-games')">
+                    <img src="image/Sacred Games.jpg" alt="Sacred Games">
+                </a>
+                <p>Sacred Games</p>
+                <div class="rating" data-title="Sacred Games">
+                <i class="fa fa-star-o" data-value="1"></i>
+                <i class="fa fa-star-o" data-value="2"></i>
+                <i class="fa fa-star-o" data-value="3"></i>
+                <i class="fa fa-star-o" data-value="4"></i>
+                <i class="fa fa-star-o" data-value="5"></i>
+                 <span class="rating-value">0/5</span>
+                </div>
+                <button class="add-cart-btn" onclick="addToCart('Sacred Games','image/Sacred Games.jpg',200)">Add to Cart</button>
+            </div>
+
+            <div class="movie-card" data-title="The Family Man">
+                <a href="javascript:void(0);" onclick="showTrailer('trailer-the-family-man')">
+                    <img src="imagE/The Family Man.jpg" alt="The Family Man">
+                </a>
+                <p>The Family Man</p>
+                 <div class="rating" data-title="The Family Man">
+                <i class="fa fa-star-o" data-value="1"></i>
+                <i class="fa fa-star-o" data-value="2"></i>
+                <i class="fa fa-star-o" data-value="3"></i>
+                <i class="fa fa-star-o" data-value="4"></i>
+                <i class="fa fa-star-o" data-value="5"></i>
+                 <span class="rating-value">0/5</span>
+                </div>
+                <button class="add-cart-btn" onclick="addToCart('The Family Man','imagE/The Family Man.jpg',190)">Add to Cart</button>
+            </div>
+
+            <div class="movie-card" data-title="Panchayat">
+                <a href="javascript:void(0);" onclick="showTrailer('trailer-panchayat')">
+                    <img src="image/Panchayat.jpg" alt="Panchayat">
+                </a>
+                <p>Panchayat</p>
+                 <div class="rating" data-title="Panchayat">
+                <i class="fa fa-star-o" data-value="1"></i>
+                <i class="fa fa-star-o" data-value="2"></i>
+                <i class="fa fa-star-o" data-value="3"></i>
+                <i class="fa fa-star-o" data-value="4"></i>
+                <i class="fa fa-star-o" data-value="5"></i>
+                <span class="rating-value">0/5</span>
+                </div>
+                <button class="add-cart-btn" onclick="addToCart('Panchayat','image/Panchayat.jpg',180)">Add to Cart</button>
+            </div>
+
+            <div class="movie-card" data-title="Asur">
+                <a href="javascript:void(0);" onclick="showTrailer('trailer-asur')">
+                    <img src="image/asur icon.avif" alt="Asur">
+                </a>
+                <p>Asur</p>
+                <div class="rating" data-title="Asur">
+                <i class="fa fa-star-o" data-value="1"></i>
+                <i class="fa fa-star-o" data-value="2"></i>
+                <i class="fa fa-star-o" data-value="3"></i>
+                <i class="fa fa-star-o" data-value="4"></i>
+                <i class="fa fa-star-o" data-value="5"></i>
+                 <span class="rating-value">0/5</span>
+                </div>
+                <button class="add-cart-btn" onclick="addToCart('Asur','image/asur icon.avif',170)">Add to Cart</button>
+            </div>
+
+            <div class="movie-card" data-title="Kota Factory">
+                <a href="javascript:void(0);" onclick="showTrailer('trailer-kota-factory')">
+                    <img src="image/Kota Factory.jpg" alt="Kota Factory">
+                </a>
+                <p>Kota Factory</p>
+                 <div class="rating" data-title="Kota Factory">
+                <i class="fa fa-star-o" data-value="1"></i>
+                <i class="fa fa-star-o" data-value="2"></i>
+                <i class="fa fa-star-o" data-value="3"></i>
+                <i class="fa fa-star-o" data-value="4"></i>
+                <i class="fa fa-star-o" data-value="5"></i>
+                 <span class="rating-value">0/5</span>
+                </div>
+                <button class="add-cart-btn" onclick="addToCart('Kota Factory','image/Kota Factory.jpg',160)">Add to Cart</button>
+            </div>
+
+            <div class="movie-card" data-title="Mirzapur">
+                <a href="javascript:void(0);" onclick="showTrailer('trailer-mirzapur')">
+                    <img src="image/mirzapur icon.jpg" alt="Mirzapur">
+                </a>
+                <p>Mirzapur</p>
+                 <div class="rating" data-title="Mirzapur">
+                <i class="fa fa-star-o" data-value="1"></i>
+                <i class="fa fa-star-o" data-value="2"></i>
+                <i class="fa fa-star-o" data-value="3"></i>
+                <i class="fa fa-star-o" data-value="4"></i>
+                <i class="fa fa-star-o" data-value="5"></i>
+                <span class="rating-value">0/5</span>
+                </div>
+                <button class="add-cart-btn" onclick="addToCart('Mirzapur','image/mirzapur icon.jpg',150)">Add to Cart</button>
+            </div>
+
+           <div class="movie-card" data-title="Paatal Lok">
+                <a href="javascript:void(0);" onclick="showTrailer('trailer-paatal-lok')">
+                    <img src="image/Paatal Lok.jpg" alt="Paatal Lok">
+                </a>
+                <p>Paatal Lok</p>
+                <div class="rating" data-title="Paatal Lok">
+                <i class="fa fa-star-o" data-value="1"></i>
+                <i class="fa fa-star-o" data-value="2"></i>
+                <i class="fa fa-star-o" data-value="3"></i>
+                <i class="fa fa-star-o" data-value="4"></i>
+                <i class="fa fa-star-o" data-value="5"></i>
+                 <span class="rating-value">0/5</span>
+                </div>
+                <button class="add-cart-btn" onclick="addToCart('Paatal Lok','image/Paatal Lok.jpg',140)">Add to Cart</button>
+            </div>
+
+            <div class="movie-card" data-title="Farzi">
+                <a href="javascript:void(0);" onclick="showTrailer('trailer-farzi')">
+                    <img src="image/Farzi.jpg" alt="Farzi">
+                </a>
+                <p>Farzi</p>
+                 <div class="rating" data-title="Farzi">
+                <i class="fa fa-star-o" data-value="1"></i>
+                <i class="fa fa-star-o" data-value="2"></i>
+                <i class="fa fa-star-o" data-value="3"></i>
+                <i class="fa fa-star-o" data-value="4"></i>
+                <i class="fa fa-star-o" data-value="5"></i>
+                 <span class="rating-value">0/5</span>
+                </div>
+                <button class="add-cart-btn" onclick="addToCart('Farzi','image/Farzi.jpg',130)">Add to Cart</button>
+            </div>
+
+            <div class="movie-card" data-title="Special OPS">
+                <a href="javascript:void(0);" onclick="showTrailer('trailer-special-ops')">
+                    <img src="image/Special OPS.jpg" alt="Special OPS">
+                </a>
+                <p>Special OPS</p>
+                 <div class="rating" data-title="Special OPS">
+                <i class="fa fa-star-o" data-value="1"></i>
+                <i class="fa fa-star-o" data-value="2"></i>
+                <i class="fa fa-star-o" data-value="3"></i>
+                <i class="fa fa-star-o" data-value="4"></i>
+                <i class="fa fa-star-o" data-value="5"></i>
+                <span class="rating-value">0/5</span>
+                </div>
+                <button class="add-cart-btn" onclick="addToCart('Special OPS','image/Special OPS.jpg',120)">Add to Cart</button>
+            </div>
+        </div>
+
+         <h2>YOU CAN ALSO WATCH</h2>
+        <div class="movie-row">
+            <div class="movie-card" data-title="Rana Naidu">
+                <a href="javascript:void(0);" onclick="showTrailer('trailer-rana-naidu')">
+                    <img src="image/Rana Naidu.jpg" alt="Rana Naidu">
+                </a>
+                <p>Rana Naidu</p>
+                <div class="rating" data-title="Rana Naidu">
+                <i class="fa fa-star-o" data-value="1"></i>
+                <i class="fa fa-star-o" data-value="2"></i>
+                <i class="fa fa-star-o" data-value="3"></i>
+                <i class="fa fa-star-o" data-value="4"></i>
+                <i class="fa fa-star-o" data-value="5"></i>
+                 <span class="rating-value">0/5</span>
+                </div>
+                <button class="add-cart-btn" onclick="addToCart('Rana Naidu','image/Rana Naidu.jpg',110)">Add to Cart</button>
+            </div>
+
+            <div class="movie-card" data-title="The Night Manager">
+                <a href="javascript:void(0);" onclick="showTrailer('trailer-the-night-manager')">
+                    <img src="image/The Night Manager.jpg" alt="The Night Manager">
+                </a>
+                <p>The Night Manager</p>
+                 <div class="rating" data-title="The Night Manager">
+                <i class="fa fa-star-o" data-value="1"></i>
+                <i class="fa fa-star-o" data-value="2"></i>
+                <i class="fa fa-star-o" data-value="3"></i>
+                <i class="fa fa-star-o" data-value="4"></i>
+                <i class="fa fa-star-o" data-value="5"></i>
+                 <span class="rating-value">0/5</span>
+                </div>
+                <button class="add-cart-btn" onclick="addToCart('The Night Manager','image/The Night Manager.jpg',100)">Add to Cart</button>
+            </div>
+
+            <div class="movie-card" data-title="Bandish Bandits">
+                <a href="javascript:void(0);" onclick="showTrailer('trailer-bandish-bandits')">
+                    <img src="image/Bandish Bandits.jpg" alt="Bandish Bandits">
+                </a>
+                <p>Bandish Bandits</p>
+                 <div class="rating" data-title="Bandish Bandits">
+                <i class="fa fa-star-o" data-value="1"></i>
+                <i class="fa fa-star-o" data-value="2"></i>
+                <i class="fa fa-star-o" data-value="3"></i>
+                <i class="fa fa-star-o" data-value="4"></i>
+                <i class="fa fa-star-o" data-value="5"></i>
+                <span class="rating-value">0/5</span>
+                </div>
+                <button class="add-cart-btn" onclick="addToCart('Bandish Bandits','image/Bandish Bandits.jpg',90)">Add to Cart</button>
+            </div>
+
+            <div class="movie-card" data-title="Khakee">
+                <a href="javascript:void(0);" onclick="showTrailer('trailer-khakee')">
+                    <img src="image/Khakee.jpeg" alt="Khakee">
+                </a>
+                <p>Khakee</p>
+                <div class="rating" data-title="Khakee">
+                <i class="fa fa-star-o" data-value="1"></i>
+                <i class="fa fa-star-o" data-value="2"></i>
+                <i class="fa fa-star-o" data-value="3"></i>
+                <i class="fa fa-star-o" data-value="4"></i>
+                <i class="fa fa-star-o" data-value="5"></i>
+                 <span class="rating-value">0/5</span>
+                </div>
+                <button class="add-cart-btn" onclick="addToCart('Khakee','image/Khakee.jpeg',90)">Add to Cart</button>
+            </div>
+
+            <div class="movie-card" data-title="Mandala Murders">
+                <a href="javascript:void(0);" onclick="showTrailer('trailer-mandala-murders')">
+                    <img src="image/Mandala Murders.jpg" alt="Mandala Murders">
+                </a>
+                <p>Mandala Murders</p>
+                 <div class="rating" data-title="Mandala Murders">
+                <i class="fa fa-star-o" data-value="1"></i>
+                <i class="fa fa-star-o" data-value="2"></i>
+                <i class="fa fa-star-o" data-value="3"></i>
+                <i class="fa fa-star-o" data-value="4"></i>
+                <i class="fa fa-star-o" data-value="5"></i>
+                 <span class="rating-value">0/5</span>
+                </div>
+                <button class="add-cart-btn" onclick="addToCart('Mandala Murders','image/Mandala Murders.jpg',90)">Add to Cart</button>
+            </div>
+
+            <div class="movie-card" data-title="Shotyi Bole Shotyi Kichhu Nei">
+                <a href="javascript:void(0);" onclick="showTrailer('trailer-shotyi-bole-shotyi-kichhu-nei')">
+                    <img src="image/Shotyi Bole Shotyi Kichhu Nei.jpg" alt="Shotyi Bole Shotyi Kichhu Nei">
+                </a>
+                <p>ShotyiBole ShotyiKichhu Nei</p>
+                 <div class="rating" data-title="Shotyi Bole Shotyi Kichhu Nei">
+                <i class="fa fa-star-o" data-value="1"></i>
+                <i class="fa fa-star-o" data-value="2"></i>
+                <i class="fa fa-star-o" data-value="3"></i>
+                <i class="fa fa-star-o" data-value="4"></i>
+                <i class="fa fa-star-o" data-value="5"></i>
+                <span class="rating-value">0/5</span>
+                </div>
+                <button class="add-cart-btn" onclick="addToCart('Shotyi Bole Shotyi Kichhu Nei','image/Shotyi Bole Shotyi Kichhu Nei.jpg',90)">Add to Cart</button>
+            </div>
+
+           <div class="movie-card" data-title="Srikanto">
+                <a href="javascript:void(0);" onclick="showTrailer('trailer-srikanto')">
+                    <img src="image/Srikanto.jpg" alt="Srikanto">
+                </a>
+                <p>Srikanto</p>
+                <div class="rating" data-title="Srikanto">
+                <i class="fa fa-star-o" data-value="1"></i>
+                <i class="fa fa-star-o" data-value="2"></i>
+                <i class="fa fa-star-o" data-value="3"></i>
+                <i class="fa fa-star-o" data-value="4"></i>
+                <i class="fa fa-star-o" data-value="5"></i>
+                 <span class="rating-value">0/5</span>
+                </div>
+                <button class="add-cart-btn" onclick="addToCart('Srikanto','image/Srikanto.jpg',60)">Add to Cart</button>
+            </div>
+
+            <div class="movie-card" data-title="Parnashavarir Shaap">
+                <a href="javascript:void(0);" onclick="showTrailer('trailer-parnashavarir-shaap')">
+                    <img src="image/Parnashavarir Shaap.jpg" alt="Parnashavarir Shaap">
+                </a>
+                <p>Parnashavarir Shaap</p>
+                 <div class="rating" data-title="Parnashavarir Shaap">
+                <i class="fa fa-star-o" data-value="1"></i>
+                <i class="fa fa-star-o" data-value="2"></i>
+                <i class="fa fa-star-o" data-value="3"></i>
+                <i class="fa fa-star-o" data-value="4"></i>
+                <i class="fa fa-star-o" data-value="5"></i>
+                 <span class="rating-value">0/5</span>
+                </div>
+                <button class="add-cart-btn" onclick="addToCart('Parnashavarir Shaap','image/Parnashavarir Shaap.jpg',40)">Add to Cart</button>
+            </div>
+
+            <div class="movie-card" data-title="Criminal Justice">
+                <a href="javascript:void(0);" onclick="showTrailer('trailer-criminal-justice')">
+                    <img src="image/Criminal Justice.jpg" alt="Criminal Justice">
+                </a>
+                <p>Criminal Justice</p>
+                 <div class="rating" data-title="Criminal Justice">
+                <i class="fa fa-star-o" data-value="1"></i>
+                <i class="fa fa-star-o" data-value="2"></i>
+                <i class="fa fa-star-o" data-value="3"></i>
+                <i class="fa fa-star-o" data-value="4"></i>
+                <i class="fa fa-star-o" data-value="5"></i>
+                <span class="rating-value">0/5</span>
+                </div>
+                <button class="add-cart-btn" onclick="addToCart('Criminal Justice','image/Criminal Justice.jpg',80)">Add to Cart</button>
+            </div>
+        </div>
+    </section>
+
+    <section class="cart" id="cart">
+        <button class="close-cart-btn" onclick="toggleCart()">X</button>
+        <h2>Your Cart</h2>
+        <ul id="cart-items"></ul>
+        <p id="cart-total">Total: ₹0</p>
+        <button onclick="clearCart()">Clear Cart</button>
+        <button class="Checkout" onclick="checkout()">Checkout</button>
+    </section>
+
+    <div id="trailer-sacred-games" class="trailer-section">
+        <button class="close-trailer-btn" onclick="hideTrailer('trailer-sacred-games')">X</button>
+        <h2>Sacred Games Trailer</h2>
+        <p>A troubled police officer is tasked with saving the city from a cataclysmic event hinted at by a powerful gangster in this dark and intense crime thriller.</p>
+        <iframe width="100%" height="500px" src="https://www.youtube.com/embed/AkUgf2jIPyI" title="Dangal Trailer" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+    </div>
+    <div id="trailer-the-family-man" class="trailer-section">
+        <button class="close-trailer-btn" onclick="hideTrailer('trailer-the-family-man')">X</button>
+        <h2>The Family Man Trailer</h2>
+        <p>A senior intelligence officer juggles his dangerous, high-stakes job with his normal family life, all while trying to prevent a terrorist attack.</p>
+        <iframe width="100%" height="500px" src="https://www.youtube.com/embed/XatRGut65VI" title="Dangal Trailer" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+    </div>
+    <div id="trailer-panchayat" class="trailer-section">
+        <button class="close-trailer-btn" onclick="hideTrailer('trailer-panchayat')">X</button>
+        <h2>Panchayat Trailer</h2>
+        <p>A city-bred engineering graduate takes up a low-paying job as a secretary of a panchayat office in a remote Indian village, leading to a series of hilarious and heartwarming events.</p>
+        <iframe width="100%" height="500px" src="https://www.youtube.com/embed/mojZJ7oeD_g" title="Dangal Trailer" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+    </div>
+    <div id="trailer-asur" class="trailer-section">
+        <button class="close-trailer-btn" onclick="hideTrailer('trailer-asur')">X</button>
+        <h2>Asur Trailer</h2>
+        <p>A forensic expert and his former mentor track down a serial killer who believes he is an ancient demon, leading them into a world of mythology and dark secrets.</p>
+        <iframe width="100%" height="500px" src="https://www.youtube.com/embed/oveko3h4pxk" title="Dangal Trailer" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+    </div>
+    <div id="trailer-kota-factory" class="trailer-section">
+        <button class="close-trailer-btn" onclick="hideTrailer('trailer-kota-factory')">X</button>
+        <h2>Kota Factory Trailer</h2>
+        <p>A young student's journey to prepare for the prestigious IIT entrance exam, exploring the pressures, friendships, and struggles of life in a competitive coaching center.</p>
+        <iframe width="100%" height="500px" src="https://www.youtube.com/embed/rJEB-0yCjKw" title="Dangal Trailer" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+    </div>
+    <div id="trailer-mirzapur" class="trailer-section">
+        <button class="close-trailer-btn" onclick="hideTrailer('trailer-mirzapur')">X</button>
+        <h2>Mirzapur Trailer</h2>
+        <p>A shocking incident at a wedding procession ignites a series of events entangling the lives of two families in the lawless city of Mirzapur.</p>
+        <iframe width="100%" height="500px" src="https://www.youtube.com/embed/ZNeGF-PvRHY" title="Dangal Trailer" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+    </div>
+    <div id="trailer-paatal-lok" class="trailer-section">
+        <button class="close-trailer-btn" onclick="hideTrailer('trailer-paatal-lok')">X</button>
+        <h2>Paatal Lok Trailer</h2>
+        <p>A cynical cop's life takes a turn when he is assigned a high-profile case, forcing him to delve into the dark underbelly of society to uncover the truth.</p>
+        <iframe width="100%" height="500px" src="https://www.youtube.com/embed/cNwWMW4mxO8" title="Dangal Trailer" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+    </div>
+    <div id="trailer-farzi" class="trailer-section">
+        <button class="close-trailer-btn" onclick="hideTrailer('trailer-farzi')">X</button>
+        <h2>Farzi Trailer</h2>
+        <p>A small-time artist is thrust into the high-stakes world of counterfeiting, where he must navigate his way through a web of crime and deceit to stay alive.</p>
+        <iframe width="100%" height="500px" src="https://www.youtube.com/embed/rcQ_xZdzPBc" title="Dangal Trailer" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+    </div>
+    <div id="trailer-special-ops" class="trailer-section">
+        <button class="close-trailer-btn" onclick="hideTrailer('trailer-special-ops')">X</button>
+        <h2>Special OPS Trailer</h2>
+        <p>A determined and seasoned officer of the Indian intelligence agency embarks on a years-long hunt to find a mastermind terrorist behind a series of attacks.</p>
+        <iframe width="100%" height="500px" src="https://www.youtube.com/embed/GF0H5DZAE2g" title="Dangal Trailer" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+    </div>
+    <div id="trailer-rana-naidu" class="trailer-section">
+        <button class="close-trailer-btn" onclick="hideTrailer('trailer-rana-naidu')">X</button>
+        <h2>Rana Naidu Trailer</h2>
+        <p>A fixer for the rich and famous in Mumbai, Rana's life is turned upside down when his estranged father is released from jail, forcing them to confront their past.</p>
+        <iframe width="100%" height="500px" src="https://www.youtube.com/embed/wbEWbAKo29Q" title="Dangal Trailer" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+    </div>
+    <div id="trailer-the-night-manager" class="trailer-section">
+        <button class="close-trailer-btn" onclick="hideTrailer('trailer-the-night-manager')">X</button>
+        <h2>The Night Manager Trailer</h2>
+        <p>A former soldier turned hotel night manager is recruited to infiltrate the inner circle of a ruthless arms dealer, embarking on a dangerous mission to expose his empire.</p>
+        <iframe width="100%" height="500px" src="https://www.youtube.com/embed/6QJQysiUxKc" title="Dangal Trailer" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+    </div>
+    <div id="trailer-bandish-bandits" class="trailer-section">
+        <button class="close-trailer-btn" onclick="hideTrailer('trailer-bandish-bandits')">X</button>
+        <h2>Bandish Bandits Trailer</h2>
+        <p>A talented classical singer from a traditional family falls in love with a pop star, leading to a clash of cultures and musical styles.</p>
+        <iframe width="100%" height="500px" src="https://www.youtube.com/embed/UhU57OgGp50" title="Dangal Trailer" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+    </div>
+    <div id="trailer-khakee" class="trailer-section">
+        <button class="close-trailer-btn" onclick="hideTrailer('trailer-khakee')">X</button>
+        <h2>Khakee Trailer</h2>
+        <p>Based on a true story, a series of gripping events unfolds as a team of police officers hunts for a notorious gang of dacoits.</p>
+        <iframe width="100%" height="500px" src="https://www.youtube.com/embed/OErVaC--Bxk" title="Dangal Trailer" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+    </div>
+    <div id="trailer-mandala-murders" class="trailer-section">
+        <button class="close-trailer-btn" onclick="hideTrailer('trailer-mandala-murders')">X</button>
+        <h2>Mandala Murders Trailer</h2>
+        <p>A mysterious series of murders leads a police detective on a dark and twisting journey to uncover the truth, as he delves into the depths of a sinister cult.</p>
+        <iframe width="100%" height="500px" src="https://www.youtube.com/embed/KYD__HR-oac" title="Dangal Trailer" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+    </div>
+    <div id="trailer-shotyi-bole-shotyi-kichhu-nei" class="trailer-section">
+        <button class="close-trailer-btn" onclick="hideTrailer('trailer-shotyi-bole-shotyi-kichhu-nei')">X</button>
+        <h2>Shotyi Bole Shotyi Kichhu Nei Trailer</h2>
+        <p>A thriller that explores the dark side of human nature, as a group of friends' lives are turned upside down after they stumble upon a shocking secret.</p>
+        <iframe width="100%" height="500px" src="https://www.youtube.com/embed/GgQQdI9PELE" title="Dangal Trailer" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+    </div>
+    <div id="trailer-srikanto" class="trailer-section">
+        <button class="close-trailer-btn" onclick="hideTrailer('trailer-srikanto')">X</button>
+        <h2>Srikanto Trailer</h2>
+        <p>A modern adaptation of Sarat Chandra Chattopadhyay's classic novel, this series explores the complexities of love, loss, and self-discovery.</p>
+        <iframe width="100%" height="500px" src="https://www.youtube.com/embed/mDyo1roP7T8" title="Dangal Trailer" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+    </div>
+    <div id="trailer-parnashavarir-shaap" class="trailer-section">
+        <button class="close-trailer-btn" onclick="hideTrailer('trailer-parnashavarir-shaap')">X</button>
+        <h2>Parnashavarir Shaap Trailer</h2>
+        <p>A supernatural thriller that follows a group of friends as they try to break a curse that has been haunting their family for generations.</p>
+        <iframe width="100%" height="500px" src="https://www.youtube.com/embed/lF_jDOMeAcE" title="Dangal Trailer" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+    </div>
+    <div id="trailer-criminal-justice" class="trailer-section">
+        <button class="close-trailer-btn" onclick="hideTrailer('trailer-criminal-justice')">X</button>
+        <h2>Criminal Justice Trailer</h2>
+        <p>A gripping legal drama that follows a lawyer's journey to uncover the truth and seek justice for his clients, as he navigates the complexities of the justice system.</p>
+        <iframe width="100%" height="500px" src="https://www.youtube.com/embed/oegx2S9ugTQ" title="Dangal Trailer" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+    </div>
+    
+    <script src="cart.js"></script>
+    <script src="script.js"></script>
+    <script>
+    function showTrailer(trailerId) {
+        document.getElementById(trailerId).style.display = 'block';
+    }
+    
+  function hideTrailer(trailerId) {
+    const trailer = document.getElementById(trailerId);
+    trailer.style.display = 'none';
+
+    // Find the iframe within the trailer section and pause it
+    const iframe = trailer.querySelector('iframe');
+    if (iframe) {
+        iframe.contentWindow.postMessage('{"event":"command","func":"pauseVideo"}', '*');
+    }
+}
+    </script>
+</body>
+</html>

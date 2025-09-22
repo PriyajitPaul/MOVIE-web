@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="font-awesome.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/materialize/1.0.0/css/materialize.min.css">
+    <link rel="stylesheet" href="font-awesome-4.7.0/css/font-awesome.min.css">
+    <link rel="stylesheet" href="style.css">
+    <title>Movie Store</title>
+</head>
+<body>
+    <header>
+        <img class="logo" src="image/logo.png" alt="Logo">
+        <ul class="nav">
+            <li><a href="index.html" target="_self">Home</a></li>
+            <li><a href="movie.html" target="_self">Movie</a></li>
+            <li><a href="websites.HTML" target="_self">Webseries</a></li>
+            <li><a href="hollywood.html" target="_self">Hollywood</a></li>
+            <li><a href="#">Marvel</a></li>
+        </ul>
+        <div class="search">
+            <input type="text" id="searchInput" placeholder="Search movies...">
+            <i class="fa fa-search" aria-hidden="true"></i>
+        </div>
+        <div class="icon-cart" onclick="toggleCart()">
+            <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24">
+                <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                    d="M4 4h1.5L8 16m0 0h8m-8 0a2 2 0 1 0 0 4 2 2 0 0 0 0-4Zm8 0a2 2 0 1 0 0 4 2 2 0 0 0 0-4Zm.75-3H7.5M11 7H6.312M17 4v6m-3-3h6" />
+            </svg>
+            <span id="cart-count">0</span>
+        </div>
+    </header>
+
+    <section class="movie-section">
+        <h2>TOP MARVEL MOVIES</h2>
+        <div class="movie-row">
+            <div class="movie-card" data-title="Avengers: Endgame">
+                <a href="javascript:void(0);" onclick="showTrailer('trailer-endgame')">
+                    <img src="image/avengers-endgame icon.jpg" alt="Avengers: Endgame">
+                </a>
+                <p>Avengers: Endgame</p>
+                <div class="rating" data-title="Avengers: Endgame">
+                <i class="fa fa-star-o" data-value="1"></i>
+                <i class="fa fa-star-o" data-value="2"></i>
+                <i class="fa fa-star-o" data-value="3"></i>
+                <i class="fa fa-star-o" data-value="4"></i>
+                <i class="fa fa-star-o" data-value="5"></i>
+                 <span class="rating-value">0/5</span>
+                </div>
+                <button class="add-cart-btn" onclick="addToCart('Avengers: Endgame','image/avengers-endgame icon.jpg',200)">Add to Cart</button>
+            </div>
+
+            <div class="movie-card" data-title="Avengers Infinity war">
+                <a href="javascript:void(0);" onclick="showTrailer('trailer-infinitywar')">
+                    <img src="imagE/Avengers Infinity war.webp" alt="Avengers Infinity war">
+                </a>
+                <p>Avengers Infinity war</p>
+                 <div class="rating" data-title="Avengers Infinity war">
+                <i class="fa fa-star-o" data-value="1"></i>
+                <i class="fa fa-star-o" data-value="2"></i>
+                <i class="fa fa-star-o" data-value="3"></i>
+                <i class="fa fa-star-o" data-value="4"></i>
+                <i class="fa fa-star-o" data-value="5"></i>
+                 <span class="rating-value">0/5</span>
+                </div>
+                <button class="add-cart-btn" onclick="addToCart('Avengers Infinity war','imagE/Avengers Infinity war.webp',190)">Add to Cart</button>
+            </div>
+
+            <div class="movie-card" data-title="Spider-Man: No Way Home">
+                <a href="javascript:void(0);" onclick="showTrailer('trailer-spiderman')">
+                    <img src="image/spider-man nowayhome icon.jpg" alt="Spider-Man: No Way Home">
+                </a>
+                <p>SpiderMan: No Way Home</p>
+                 <div class="rating" data-title="Spider-Man: No Way Home">
+                <i class="fa fa-star-o" data-value="1"></i>
+                <i class="fa fa-star-o" data-value="2"></i>
+                <i class="fa fa-star-o" data-value="3"></i>
+                <i class="fa fa-star-o" data-value="4"></i>
+                <i class="fa fa-star-o" data-value="5"></i>
+                <span class="rating-value">0/5</span>
+                </div>
+                <button class="add-cart-btn" onclick="addToCart('Spider-Man: No Way Home','image/spider-man nowayhome icon.jpg',180)">Add to Cart</button>
+            </div>
+
+            <div class="movie-card" data-title="Captain America Civil War">
+                <a href="javascript:void(0);" onclick="showTrailer('trailer-civilwar')">
+                    <img src="image/Captain America Civil War.jpg" alt="Captain America Civil War">
+                </a>
+                <p>Captain America Civil War</p>
+                <div class="rating" data-title="Captain America Civil War">
+                <i class="fa fa-star-o" data-value="1"></i>
+                <i class="fa fa-star-o" data-value="2"></i>
+                <i class="fa fa-star-o" data-value="3"></i>
+                <i class="fa fa-star-o" data-value="4"></i>
+                <i class="fa fa-star-o" data-value="5"></i>
+                 <span class="rating-value">0/5</span>
+                </div>
+                <button class="add-cart-btn" onclick="addToCart('Captain America Civil War','image/Captain America Civil War.jpg',170)">Add to Cart</button>
+            </div>
+
+            <div class="movie-card" data-title="The Avengers">
+                <a href="javascript:void(0);" onclick="showTrailer('trailer-the-avengers')">
+                    <img src="image/The Avengers.jpg" alt="The Avengers">
+                </a>
+                <p>The Avengers</p>
+                 <div class="rating" data-title="The Avengers">
+                <i class="fa fa-star-o" data-value="1"></i>
+                <i class="fa fa-star-o" data-value="2"></i>
+                <i class="fa fa-star-o" data-value="3"></i>
+                <i class="fa fa-star-o" data-value="4"></i>
+                <i class="fa fa-star-o" data-value="5"></i>
+                 <span class="rating-value">0/5</span>
+                </div>
+                <button class="add-cart-btn" onclick="addToCart('The Avengers','image/The Avengers.jpg',160)">Add to Cart</button>
+            </div>
+
+            <div class="movie-card" data-title="Avengers: Age of Ultron">
+                <a href="javascript:void(0);" onclick="showTrailer('trailer-ultron')">
+                    <img src="image/Avengers Age of Ultron.jpeg" alt="Avengers: Age of Ultron">
+                </a>
+                <p>Avengers: Age of Ultron</p>
+                 <div class="rating" data-title="Avengers: Age of Ultron">
+                <i class="fa fa-star-o" data-value="1"></i>
+                <i class="fa fa-star-o" data-value="2"></i>
+                <i class="fa fa-star-o" data-value="3"></i>
+                <i class="fa fa-star-o" data-value="4"></i>
+                <i class="fa fa-star-o" data-value="5"></i>
+                <span class="rating-value">0/5</span>
+                </div>
+                <button class="add-cart-btn" onclick="addToCart('Avengers: Age of Ultron','image/Avengers Age of Ultron.jpeg',150)">Add to Cart</button>
+            </div>
+
+           <div class="movie-card" data-title="Iron Man">
+                <a href="javascript:void(0);" onclick="showTrailer('trailer-ironman')">
+                    <img src="image/Iron Man.jpg" alt="Iron Man">
+                </a>
+                <p>Iron Man</p>
+                <div class="rating" data-title="Iron Man">
+                <i class="fa fa-star-o" data-value="1"></i>
+                <i class="fa fa-star-o" data-value="2"></i>
+                <i class="fa fa-star-o" data-value="3"></i>
+                <i class="fa fa-star-o" data-value="4"></i>
+                <i class="fa fa-star-o" data-value="5"></i>
+                 <span class="rating-value">0/5</span>
+                </div>
+                <button class="add-cart-btn" onclick="addToCart('Iron Man','image/Iron Man.jpg',140)">Add to Cart</button>
+            </div>
+
+            <div class="movie-card" data-title="Captain America The First Avenger">
+                <a href="javascript:void(0);" onclick="showTrailer('trailer-firstavenger')">
+                    <img src="image/Captain America The First Avenger.jpg" alt="Captain America The First Avenger">
+                </a>
+                <p>Captain America:TheFirst Avenger</p>
+                 <div class="rating" data-title="Captain America The First Avenger">
+                <i class="fa fa-star-o" data-value="1"></i>
+                <i class="fa fa-star-o" data-value="2"></i>
+                <i class="fa fa-star-o" data-value="3"></i>
+                <i class="fa fa-star-o" data-value="4"></i>
+                <i class="fa fa-star-o" data-value="5"></i>
+                 <span class="rating-value">0/5</span>
+                </div>
+                <button class="add-cart-btn" onclick="addToCart('Captain America The First Avenger','image/Captain America The First Avenger.jpg',130)">Add to Cart</button>
+            </div>
+
+            <div class="movie-card" data-title="Guardians of the Galaxy">
+                <a href="javascript:void(0);" onclick="showTrailer('trailer-guardians')">
+                    <img src="image/Guardians of the Galaxy.jpg" alt="Guardians of the Galaxy">
+                </a>
+                <p>Guardians of the Galaxy</p>
+                 <div class="rating" data-title="Guardians of the Galaxy">
+                <i class="fa fa-star-o" data-value="1"></i>
+                <i class="fa fa-star-o" data-value="2"></i>
+                <i class="fa fa-star-o" data-value="3"></i>
+                <i class="fa fa-star-o" data-value="4"></i>
+                <i class="fa fa-star-o" data-value="5"></i>
+                <span class="rating-value">0/5</span>
+                </div>
+                <button class="add-cart-btn" onclick="addToCart('Guardians of the Galaxy','image/Guardians of the Galaxy.jpg',120)">Add to Cart</button>
+            </div>
+        </div>
+
+         <h2>TOP MARVEL WEBSERIES</h2>
+        <div class="movie-row">
+            <div class="movie-card" data-title="Loki">
+                <a href="javascript:void(0);" onclick="showTrailer('trailer-loki')">
+                    <img src="image/loki.jpg" alt="Loki">
+                </a>
+                <p>Loki</p>
+                <div class="rating" data-title="Loki">
+                <i class="fa fa-star-o" data-value="1"></i>
+                <i class="fa fa-star-o" data-value="2"></i>
+                <i class="fa fa-star-o" data-value="3"></i>
+                <i class="fa fa-star-o" data-value="4"></i>
+                <i class="fa fa-star-o" data-value="5"></i>
+                 <span class="rating-value">0/5</span>
+                </div>
+                <button class="add-cart-btn" onclick="addToCart('Loki','image/Loki.jpg',110)">Add to Cart</button>
+            </div>
+
+            <div class="movie-card" data-title="WandaVision">
+                <a href="javascript:void(0);" onclick="showTrailer('trailer-wandavision')">
+                    <img src="image/WandaVision.jpg" alt="WandaVision">
+                </a>
+                <p>WandaVision</p>
+                 <div class="rating" data-title="WandaVision">
+                <i class="fa fa-star-o" data-value="1"></i>
+                <i class="fa fa-star-o" data-value="2"></i>
+                <i class="fa fa-star-o" data-value="3"></i>
+                <i class="fa fa-star-o" data-value="4"></i>
+                <i class="fa fa-star-o" data-value="5"></i>
+                 <span class="rating-value">0/5</span>
+                </div>
+                <button class="add-cart-btn" onclick="addToCart('WandaVision','image/WandaVision.jpg',100)">Add to Cart</button>
+            </div>
+
+            <div class="movie-card" data-title="Moonknight">
+                <a href="javascript:void(0);" onclick="showTrailer('trailer-moonknight')">
+                    <img src="image/moonknight icon.jpg" alt="Moonknight">
+                </a>
+                <p>Moonknight</p>
+                 <div class="rating" data-title="Moonknight">
+                <i class="fa fa-star-o" data-value="1"></i>
+                <i class="fa fa-star-o" data-value="2"></i>
+                <i class="fa fa-star-o" data-value="3"></i>
+                <i class="fa fa-star-o" data-value="4"></i>
+                <i class="fa fa-star-o" data-value="5"></i>
+                <span class="rating-value">0/5</span>
+                </div>
+                <button class="add-cart-btn" onclick="addToCart('Moonknight','image/moonknight icon.jpg',90)">Add to Cart</button>
+            </div>
+
+            <div class="movie-card" data-title="Daredevil">
+                <a href="javascript:void(0);" onclick="showTrailer('trailer-daredevil')">
+                    <img src="image/Daredevil.jpg" alt="Daredevil">
+                </a>
+                <p>Daredevil</p>
+                <div class="rating" data-title="Daredevil">
+                <i class="fa fa-star-o" data-value="1"></i>
+                <i class="fa fa-star-o" data-value="2"></i>
+                <i class="fa fa-star-o" data-value="3"></i>
+                <i class="fa fa-star-o" data-value="4"></i>
+                <i class="fa fa-star-o" data-value="5"></i>
+                 <span class="rating-value">0/5</span>
+                </div>
+                <button class="add-cart-btn" onclick="addToCart('Daredevil','image/Daredevil.jpeg',90)">Add to Cart</button>
+            </div>
+
+            <div class="movie-card" data-title="What If">
+                <a href="javascript:void(0);" onclick="showTrailer('trailer-whatif')">
+                    <img src="image/What If" alt="What If">
+                </a>
+                <p>What If</p>
+                 <div class="rating" data-title="What If">
+                <i class="fa fa-star-o" data-value="1"></i>
+                <i class="fa fa-star-o" data-value="2"></i>
+                <i class="fa fa-star-o" data-value="3"></i>
+                <i class="fa fa-star-o" data-value="4"></i>
+                <i class="fa fa-star-o" data-value="5"></i>
+                 <span class="rating-value">0/5</span>
+                </div>
+                <button class="add-cart-btn" onclick="addToCart('What If','image/What If.jpg',90)">Add to Cart</button>
+            </div>
+
+            <div class="movie-card" data-title="IronHeart">
+                <a href="javascript:void(0);" onclick="showTrailer('trailer-ironheart')">
+                    <img src="image/IronHeart.jpg" alt="IronHeart">
+                </a>
+                <p>IronHeart</p>
+                 <div class="rating" data-title="IronHeart">
+                <i class="fa fa-star-o" data-value="1"></i>
+                <i class="fa fa-star-o" data-value="2"></i>
+                <i class="fa fa-star-o" data-value="3"></i>
+                <i class="fa fa-star-o" data-value="4"></i>
+                <i class="fa fa-star-o" data-value="5"></i>
+                <span class="rating-value">0/5</span>
+                </div>
+                <button class="add-cart-btn" onclick="addToCart('IronHeart','image/IronHeart.jpg',90)">Add to Cart</button>
+            </div>
+
+           <div class="movie-card" data-title="Agatha All Along">
+                <a href="javascript:void(0);" onclick="showTrailer('trailer-agatha')">
+                    <img src="image/Agatha All Along.jpeg" alt="Agatha All Along">
+                </a>
+                <p>Agatha All Along</p>
+                <div class="rating" data-title="Agatha All Along">
+                <i class="fa fa-star-o" data-value="1"></i>
+                <i class="fa fa-star-o" data-value="2"></i>
+                <i class="fa fa-star-o" data-value="3"></i>
+                <i class="fa fa-star-o" data-value="4"></i>
+                <i class="fa fa-star-o" data-value="5"></i>
+                 <span class="rating-value">0/5</span>
+                </div>
+                <button class="add-cart-btn" onclick="addToCart('Agatha All Along','image/Agatha All Along.jpg',60)">Add to Cart</button>
+            </div>
+
+            <div class="movie-card" data-title="Ms. Marvel">
+                <a href="javascript:void(0);" onclick="showTrailer('trailer-msmarvel')">
+                    <img src="image/Ms. Marvel.jpeg" alt="Ms. Marvel">
+                </a>
+                <p>Ms. Marvel</p>
+                 <div class="rating" data-title="Ms. Marvel">
+                <i class="fa fa-star-o" data-value="1"></i>
+                <i class="fa fa-star-o" data-value="2"></i>
+                <i class="fa fa-star-o" data-value="3"></i>
+                <i class="fa fa-star-o" data-value="4"></i>
+                <i class="fa fa-star-o" data-value="5"></i>
+                 <span class="rating-value">0/5</span>
+                </div>
+                <button class="add-cart-btn" onclick="addToCart('Ms. Marvel','image/Ms. Marvel.jpg',40)">Add to Cart</button>
+            </div>
+
+            <div class="movie-card" data-title="Hawkeye">
+                <a href="javascript:void(0);" onclick="showTrailer('trailer-hawkeye')">
+                    <img src="image/Hawkeye.jpg" alt="Hawkeye">
+                </a>
+                <p>Hawkeye</p>
+                 <div class="rating" data-title="Hawkeye">
+                <i class="fa fa-star-o" data-value="1"></i>
+                <i class="fa fa-star-o" data-value="2"></i>
+                <i class="fa fa-star-o" data-value="3"></i>
+                <i class="fa fa-star-o" data-value="4"></i>
+                <i class="fa fa-star-o" data-value="5"></i>
+                <span class="rating-value">0/5</span>
+                </div>
+                <button class="add-cart-btn" onclick="addToCart('Hawkeye','image/Hawkeye.jpg',80)">Add to Cart</button>
+            </div>
+        </div>
+    </section>
+
+    <section class="cart" id="cart">
+        <button class="close-cart-btn" onclick="toggleCart()">X</button>
+        <h2>Your Cart</h2>
+        <ul id="cart-items"></ul>
+        <p id="cart-total">Total: ₹0</p>
+        <button onclick="clearCart()">Clear Cart</button>
+        <button class="Checkout" onclick="checkout()">Checkout</button>
+    </section>
+
+    <div id="trailer-endgame" class="trailer-section">
+        <button class="close-trailer-btn" onclick="hideTrailer('trailer-endgame')">X</button>
+        <h2>Avengers: Endgame Trailer</h2>
+        <p>After the devastating events of Avengers: Infinity War (2018), the universe is in ruins. With the help of remaining allies, the Avengers assemble once more in order to reverse Thanos' actions and restore balance to the universe.</p>
+        <iframe width="100%" height="500px" src="https://www.youtube.com/embed/TcMBFSGVi1c" title="Dangal Trailer" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+    </div>
+    <div id="trailer-infinitywar" class="trailer-section">
+        <button class="close-trailer-btn" onclick="hideTrailer('trailer-infinitywar')">X</button>
+        <h2>Avengers Infinity War Trailer</h2>
+        <p>The Avengers and their allies must be willing to sacrifice all in an attempt to defeat the powerful Thanos before his blitz of devastation and ruin puts an end to the universe.</p>
+        <iframe width="100%" height="500px" src="https://www.youtube.com/embed/6ZfuNTqbHE8" title="Dangal Trailer" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+    </div>
+    <div id="trailer-spiderman" class="trailer-section">
+        <button class="close-trailer-btn" onclick="hideTrailer('trailer-spiderman')">X</button>
+        <h2>Spider-Man: No Way Home Trailer</h2>
+        <p>With Spider-Man's identity now revealed, Peter asks Doctor Strange for help. When a spell goes wrong, dangerous foes from other worlds start to appear.</p>
+        <iframe width="100%" height="500px" src="https://www.youtube.com/embed/JfVOs4VSpmA" title="Dangal Trailer" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+    </div>
+    <div id="trailer-civilwar" class="trailer-section">
+        <button class="close-trailer-btn" onclick="hideTrailer('trailer-civilwar')">X</button>
+        <h2>Captain America Civil War Trailer</h2>
+        <p>Political pressure mounts to install a system of accountability when the actions of the Avengers lead to collateral damage. The new status quo fractures the team into two factions: one led by Steve Rogers and the other by Tony Stark.</p>
+        <iframe width="100%" height="500px" src="https://www.youtube.com/embed/dKrVegVI0Us" title="Dangal Trailer" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+    </div>
+    <div id="trailer-the-avengers" class="trailer-section">
+        <button class="close-trailer-btn" onclick="hideTrailer('trailer-the-avengers')">X</button>
+        <h2>The Avengers Trailer</h2>
+        <p>Earth's mightiest heroes must come together and learn to fight as a team to stop the mischievous Loki and his alien army from enslaving humanity.</p>
+        <iframe width="100%" height="500px" src="https://www.youtube.com/embed/eOrNdBpGMv8" title="Dangal Trailer" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+    </div>
+    <div id="trailer-ultron" class="trailer-section">
+        <button class="close-trailer-btn" onclick="hideTrailer('trailer-ultron')">X</button>
+        <h2>Avengers: Age of Ultron Trailer</h2>
+        <p>When Tony Stark and Bruce Banner try to create a peacekeeping program, things go horribly wrong, and the world is in peril from a new villain, Ultron, who is determined to wipe out humanity.</p>
+        <iframe width="100%" height="500px" src="https://www.youtube.com/embed/tmeOjFno6Do" title="Dangal Trailer" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+    </div>
+    <div id="trailer-ironman" class="trailer-section">
+        <button class="close-trailer-btn" onclick="hideTrailer('trailer-ironman')">X</button>
+        <h2>Iron Man Trailer</h2>
+        <p>After being held captive in an Afghan cave, billionaire industrialist Tony Stark creates a suit of armor to fight against evil and become the hero known as Iron Man.</p>
+        <iframe width="100%" height="500px" src="https://www.youtube.com/embed/8ugaeA-nMTc" title="Dangal Trailer" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+    </div>
+    <div id="trailer-firstavenger" class="trailer-section">
+        <button class="close-trailer-btn" onclick="hideTrailer('trailer-firstavenger')">X</button>
+        <h2>Captain America The First Avenger Trailer</h2>
+        <p>In 1941, a scrawny young man named Steve Rogers is transformed into the super-soldier Captain America, who must battle a Nazi terrorist organization led by the Red Skull.</p>
+        <iframe width="100%" height="500px" src="https://www.youtube.com/embed/qi5UTD7kEr0" title="Dangal Trailer" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+    </div>
+    <div id="trailer-guardians" class="trailer-section">
+        <button class="close-trailer-btn" onclick="hideTrailer('trailer-guardians')">X</button>
+        <h2>Guardians of the Galaxy Trailer</h2>
+        <p>A group of intergalactic criminals must pull together to stop a fanatical warrior from taking control of the universe with a powerful stone.</p>
+        <iframe width="100%" height="500px" src="https://www.youtube.com/embed/d96cjJhvlMA" title="Dangal Trailer" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+    </div>
+    <div id="trailer-loki" class="trailer-section">
+        <button class="close-trailer-btn" onclick="hideTrailer('trailer-loki')">X</button>
+        <h2>Loki Trailer</h2>
+        <p>The God of Mischief, Loki, steps out of his brother's shadow to embark on a new adventure after the events of Avengers: Endgame.</p>
+        <iframe width="100%" height="500px" src="https://www.youtube.com/embed/nW948Va-l10" title="Dangal Trailer" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+    </div>
+    <div id="trailer-wandavision" class="trailer-section">
+        <button class="close-trailer-btn" onclick="hideTrailer('trailer-wandavision')">X</button>
+        <h2>WandaVision Trailer</h2>
+        <p>Living idealized suburban lives, super-powered beings Wanda and Vision begin to suspect that everything is not as it seems.</p>
+        <iframe width="100%" height="500px" src="https://www.youtube.com/embed/sj9J2ecsSpo" title="Dangal Trailer" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+    </div>
+    <div id="trailer-moonknight" class="trailer-section">
+        <button class="close-trailer-btn" onclick="hideTrailer('trailer-moonknight')">X</button>
+        <h2>Moonknight Trailer</h2>
+        <p>A man with dissociative identity disorder is thrust into a deadly war of the gods, as he must navigate his complex identities to solve a mystery.</p>
+        <iframe width="100%" height="500px" src="https://www.youtube.com/embed/x7Krla_UxRg" title="Dangal Trailer" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+    </div>
+    <div id="trailer-daredevil" class="trailer-section">
+        <button class="close-trailer-btn" onclick="hideTrailer('trailer-daredevil')">X</button>
+        <h2>Daredevil Trailer</h2>
+        <p>A blind lawyer fights crime as a masked vigilante in the city's dark streets, using his heightened senses to take on powerful criminals.</p>
+        <iframe width="100%" height="500px" src="https://www.youtube.com/embed/7xALolZzhSM" title="Dangal Trailer" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+    </div>
+    <div id="trailer-whatif" class="trailer-section">
+        <button class="close-trailer-btn" onclick="hideTrailer('trailer-whatif')">X</button>
+        <h2>What If Trailer</h2>
+        <p>The series explores alternate realities in the Marvel Cinematic Universe, showing what would happen if major moments in the films occurred differently.</p>
+        <iframe width="100%" height="500px" src="https://www.youtube.com/embed/x9D0uUKJ5KI" title="Dangal Trailer" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+    </div>
+    <div id="trailer-ironheart" class="trailer-section">
+        <button class="close-trailer-btn" onclick="hideTrailer('trailer-ironheart')">X</button>
+        <h2>IronHeart Trailer</h2>
+        <p>A young MIT student builds a high-tech suit of armor to fight against crime, following in the footsteps of her idol, Tony Stark.</p>
+        <iframe width="100%" height="500px" src="https://www.youtube.com/embed/WpW36ldAqnM" title="Dangal Trailer" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+    </div>
+    <div id="trailer-agatha" class="trailer-section">
+        <button class="close-trailer-btn" onclick="hideTrailer('trailer-agatha')">X</button>
+        <h2>Agatha All Along Trailer</h2>
+        <p>The series follows Agatha Harkness as she tries to regain her powers and deal with a new threat in the magical world.</p>
+        <iframe width="100%" height="500px" src="https://www.youtube.com/embed/R9pXbNz6Vbw" title="Dangal Trailer" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+    </div>
+    <div id="trailer-msmarvel" class="trailer-section">
+        <button class="close-trailer-btn" onclick="hideTrailer('trailer-msmarvel')">X</button>
+        <h2>Ms. Marvel Trailer</h2>
+        <p>A teenage girl who is a huge fan of Captain Marvel gains her own superpowers, leading her on an adventure to become a hero in her own right.</p>
+        <iframe width="100%" height="500px" src="https://www.youtube.com/embed/m9EX0f6V11Y" title="Dangal Trailer" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+    </div>
+    <div id="trailer-hawkeye" class="trailer-section">
+        <button class="close-trailer-btn" onclick="hideTrailer('trailer-hawkeye')">X</button>
+        <h2>Hawkeye Trailer</h2>
+        <p>Clint Barton teams up with a young archer, Kate Bishop, to uncover a criminal conspiracy and a mystery that puts both of their lives at risk.</p>
+        <iframe width="100%" height="500px" src="https://www.youtube.com/embed/5VYb3B1ETlk" title="Dangal Trailer" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+    </div>
+
+    <script src="cart.js"></script>
+    <script src="script.js"></script>
+    <script>
+    function showTrailer(trailerId) {
+        document.getElementById(trailerId).style.display = 'block';
+    }
+  function hideTrailer(trailerId) {
+    const trailer = document.getElementById(trailerId);
+    trailer.style.display = 'none';
+
+    // Find the iframe within the trailer section and pause it
+    const iframe = trailer.querySelector('iframe');
+    if (iframe) {
+        iframe.contentWindow.postMessage('{"event":"command","func":"pauseVideo"}', '*');
+    }
+}
+    </script>
+</body>
+</html>

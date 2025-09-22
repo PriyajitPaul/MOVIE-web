@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="font-awesome.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/materialize/1.0.0/css/materialize.min.css">
+    <link rel="stylesheet" href="font-awesome-4.7.0/css/font-awesome.min.css">
+    <link rel="stylesheet" href="style.css">
+    <title>Movie Store</title>
+</head>
+<body>
+    <header>
+        <img class="logo" src="image/logo.png" alt="Logo">
+        <ul class="nav">
+            <li><a href="index.html" target="_self">Home</a></li>
+            <li><a href="movie.html" target="_self">Movie</a></li>
+            <li><a href="websites.HTML" target="_self">Webseries</a></li>
+            <li><a href="#" target="_self">Hollywood</a></li>
+            <li><a href="marvel.html">Marvel</a></li>
+        </ul>
+        <div class="search">
+            <input type="text" id="searchInput" placeholder="Search movies...">
+            <i class="fa fa-search" aria-hidden="true"></i>
+        </div>
+        <div class="icon-cart" onclick="toggleCart()">
+            <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24">
+                <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                    d="M4 4h1.5L8 16m0 0h8m-8 0a2 2 0 1 0 0 4 2 2 0 0 0 0-4Zm8 0a2 2 0 1 0 0 4 2 2 0 0 0 0-4Zm.75-3H7.5M11 7H6.312M17 4v6m-3-3h6" />
+            </svg>
+            <span id="cart-count">0</span>
+        </div>
+    </header>
+
+    <section class="movie-section">
+        <h2>TOP MOVIES THIS WEEK</h2>
+        <div class="movie-row">
+            <div class="movie-card" data-title="Interstellar">
+                <a href="javascript:void(0);" onclick="showTrailer('trailer-interstellar')">
+                    <img src="image/Interstellar.jpg" alt="Interstellar">
+                </a>
+                <p>Interstellar</p>
+                <div class="rating" data-title="Interstellar">
+                <i class="fa fa-star-o" data-value="1"></i>
+                <i class="fa fa-star-o" data-value="2"></i>
+                <i class="fa fa-star-o" data-value="3"></i>
+                <i class="fa fa-star-o" data-value="4"></i>
+                <i class="fa fa-star-o" data-value="5"></i>
+                 <span class="rating-value">0/5</span>
+                </div>
+                <button class="add-cart-btn" onclick="addToCart('Interstellar','image/Interstellar.jpg',200)">Add to Cart</button>
+            </div>
+
+            <div class="movie-card" data-title="Oppenheimer">
+                <a href="javascript:void(0);" onclick="showTrailer('trailer-oppenheimer')">
+                    <img src="imagE/Oppenheimer.jpg" alt="Oppenheimer">
+                </a>
+                <p>Oppenheimer</p>
+                 <div class="rating" data-title="Oppenheimer">
+                <i class="fa fa-star-o" data-value="1"></i>
+                <i class="fa fa-star-o" data-value="2"></i>
+                <i class="fa fa-star-o" data-value="3"></i>
+                <i class="fa fa-star-o" data-value="4"></i>
+                <i class="fa fa-star-o" data-value="5"></i>
+                 <span class="rating-value">0/5</span>
+                </div>
+                <button class="add-cart-btn" onclick="addToCart('Oppenheimer','imagE/Oppenheimer.jpg',190)">Add to Cart</button>
+            </div>
+
+            <div class="movie-card" data-title="Inception">
+                <a href="javascript:void(0);" onclick="showTrailer('trailer-inception')">
+                    <img src="image/Inception.jpg" alt="Inception">
+                </a>
+                <p>Inception</p>
+                 <div class="rating" data-title="Inception">
+                <i class="fa fa-star-o" data-value="1"></i>
+                <i class="fa fa-star-o" data-value="2"></i>
+                <i class="fa fa-star-o" data-value="3"></i>
+                <i class="fa fa-star-o" data-value="4"></i>
+                <i class="fa fa-star-o" data-value="5"></i>
+                <span class="rating-value">0/5</span>
+                </div>
+                <button class="add-cart-btn" onclick="addToCart('Inception','image/Inception.jpg',180)">Add to Cart</button>
+            </div>
+
+            <div class="movie-card" data-title="Titanic">
+                <a href="javascript:void(0);" onclick="showTrailer('trailer-titanic')">
+                    <img src="image/Titanic.jpg" alt="Titanic">
+                </a>
+                <p>Titanic</p>
+                <div class="rating" data-title="Titanic">
+                <i class="fa fa-star-o" data-value="1"></i>
+                <i class="fa fa-star-o" data-value="2"></i>
+                <i class="fa fa-star-o" data-value="3"></i>
+                <i class="fa fa-star-o" data-value="4"></i>
+                <i class="fa fa-star-o" data-value="5"></i>
+                 <span class="rating-value">0/5</span>
+                </div>
+                <button class="add-cart-btn" onclick="addToCart('Titanic','image/Titanic.jpg',170)">Add to Cart</button>
+            </div>
+
+            <div class="movie-card" data-title="The Dark Knight">
+                <a href="javascript:void(0);" onclick="showTrailer('trailer-dark-knight')">
+                    <img src="image/The Dark Knight.jpg" alt="The Dark Knight">
+                </a>
+                <p>The Dark Knight</p>
+                 <div class="rating" data-title="The Dark Knight">
+                <i class="fa fa-star-o" data-value="1"></i>
+                <i class="fa fa-star-o" data-value="2"></i>
+                <i class="fa fa-star-o" data-value="3"></i>
+                <i class="fa fa-star-o" data-value="4"></i>
+                <i class="fa fa-star-o" data-value="5"></i>
+                 <span class="rating-value">0/5</span>
+                </div>
+                <button class="add-cart-btn" onclick="addToCart('The Dark Knight','image/The Dark Knight.jpg',160)">Add to Cart</button>
+            </div>
+
+            <div class="movie-card" data-title="F1">
+                <a href="javascript:void(0);" onclick="showTrailer('trailer-f1')">
+                    <img src="image/F1.png" alt="F1">
+                </a>
+                <p>F1</p>
+                 <div class="rating" data-title="F1">
+                <i class="fa fa-star-o" data-value="1"></i>
+                <i class="fa fa-star-o" data-value="2"></i>
+                <i class="fa fa-star-o" data-value="3"></i>
+                <i class="fa fa-star-o" data-value="4"></i>
+                <i class="fa fa-star-o" data-value="5"></i>
+                <span class="rating-value">0/5</span>
+                </div>
+                <button class="add-cart-btn" onclick="addToCart('F1','image/F1.png',150)">Add to Cart</button>
+            </div>
+
+           <div class="movie-card" data-title="Top Gun">
+                <a href="javascript:void(0);" onclick="showTrailer('trailer-top-gun')">
+                    <img src="image/Top Gun.jpeg" alt="Top Gun">
+                </a>
+                <p>Top Gun</p>
+                <div class="rating" data-title="Top Gun">
+                <i class="fa fa-star-o" data-value="1"></i>
+                <i class="fa fa-star-o" data-value="2"></i>
+                <i class="fa fa-star-o" data-value="3"></i>
+                <i class="fa fa-star-o" data-value="4"></i>
+                <i class="fa fa-star-o" data-value="5"></i>
+                 <span class="rating-value">0/5</span>
+                </div>
+                <button class="add-cart-btn" onclick="addToCart('Top Gun','image/Top Gun.jpeg',140)">Add to Cart</button>
+            </div>
+
+            <div class="movie-card" data-title="John Wick">
+                <a href="javascript:void(0);" onclick="showTrailer('trailer-john-wick')">
+                    <img src="image/John Wick.jpg" alt="John Wick">
+                </a>
+                <p>John Wick</p>
+                 <div class="rating" data-title="John Wick">
+                <i class="fa fa-star-o" data-value="1"></i>
+                <i class="fa fa-star-o" data-value="2"></i>
+                <i class="fa fa-star-o" data-value="3"></i>
+                <i class="fa fa-star-o" data-value="4"></i>
+                <i class="fa fa-star-o" data-value="5"></i>
+                 <span class="rating-value">0/5</span>
+                </div>
+                <button class="add-cart-btn" onclick="addToCart('John Wick','image/John Wick.jpg',130)">Add to Cart</button>
+            </div>
+
+            <div class="movie-card" data-title="Jurassic World">
+                <a href="javascript:void(0);" onclick="showTrailer('trailer-jurassic-world')">
+                    <img src="image/Jurassic World.jpg" alt="Jurassic World">
+                </a>
+                <p>Jurassic World</p>
+                 <div class="rating" data-title="Jurassic World">
+                <i class="fa fa-star-o" data-value="1"></i>
+                <i class="fa fa-star-o" data-value="2"></i>
+                <i class="fa fa-star-o" data-value="3"></i>
+                <i class="fa fa-star-o" data-value="4"></i>
+                <i class="fa fa-star-o" data-value="5"></i>
+                <span class="rating-value">0/5</span>
+                </div>
+                <button class="add-cart-btn" onclick="addToCart('Jurassic World','image/Jurassic World.jpg',120)">Add to Cart</button>
+            </div>
+        </div>
+
+         <h2>TOP WEBSERIES THIS WEEK</h2>
+        <div class="movie-row">
+            <div class="movie-card" data-title="Stranger Things">
+                <a href="javascript:void(0);" onclick="showTrailer('trailer-stranger-things')">
+                    <img src="image/Stranger Things.jpg" alt="Stranger Things">
+                </a>
+                <p>Stranger Things</p>
+                <div class="rating" data-title="Stranger Things">
+                <i class="fa fa-star-o" data-value="1"></i>
+                <i class="fa fa-star-o" data-value="2"></i>
+                <i class="fa fa-star-o" data-value="3"></i>
+                <i class="fa fa-star-o" data-value="4"></i>
+                <i class="fa fa-star-o" data-value="5"></i>
+                 <span class="rating-value">0/5</span>
+                </div>
+                <button class="add-cart-btn" onclick="addToCart('Stranger Things','image/Stranger Things.jpg',110)">Add to Cart</button>
+            </div>
+
+            <div class="movie-card" data-title="Wednesday">
+                <a href="javascript:void(0);" onclick="showTrailer('trailer-wednesday')">
+                    <img src="image/Wednesday.webp" alt="Wednesday">
+                </a>
+                <p>Wednesday</p>
+                 <div class="rating" data-title="Wednesday">
+                <i class="fa fa-star-o" data-value="1"></i>
+                <i class="fa fa-star-o" data-value="2"></i>
+                <i class="fa fa-star-o" data-value="3"></i>
+                <i class="fa fa-star-o" data-value="4"></i>
+                <i class="fa fa-star-o" data-value="5"></i>
+                 <span class="rating-value">0/5</span>
+                </div>
+                <button class="add-cart-btn" onclick="addToCart('Wednesday','image/Wednesday.webp',100)">Add to Cart</button>
+            </div>
+
+            <div class="movie-card" data-title="Game Of Thrones">
+                <a href="javascript:void(0);" onclick="showTrailer('trailer-game-of-thrones')">
+                    <img src="image/Game Of Thrones.jpeg" alt="Game Of Thrones">
+                </a>
+                <p>Game Of Thrones</p>
+                 <div class="rating" data-title="Game Of Thrones">
+                <i class="fa fa-star-o" data-value="1"></i>
+                <i class="fa fa-star-o" data-value="2"></i>
+                <i class="fa fa-star-o" data-value="3"></i>
+                <i class="fa fa-star-o" data-value="4"></i>
+                <i class="fa fa-star-o" data-value="5"></i>
+                <span class="rating-value">0/5</span>
+                </div>
+                <button class="add-cart-btn" onclick="addToCart('Game Of Thrones','image/Game Of Thrones.jpg',90)">Add to Cart</button>
+            </div>
+
+            <div class="movie-card" data-title="Breaking Bad">
+                <a href="javascript:void(0);" onclick="showTrailer('trailer-breaking-bad')">
+                    <img src="image/Breaking Bad.jpg" alt="Breaking Bad">
+                </a>
+                <p>Breaking Bad</p>
+                <div class="rating" data-title="Breaking Bad">
+                <i class="fa fa-star-o" data-value="1"></i>
+                <i class="fa fa-star-o" data-value="2"></i>
+                <i class="fa fa-star-o" data-value="3"></i>
+                <i class="fa fa-star-o" data-value="4"></i>
+                <i class="fa fa-star-o" data-value="5"></i>
+                 <span class="rating-value">0/5</span>
+                </div>
+                <button class="add-cart-btn" onclick="addToCart('Breaking Bad','image/Breaking Bad.jpeg',90)">Add to Cart</button>
+            </div>
+
+            <div class="movie-card" data-title="The Boys">
+                <a href="javascript:void(0);" onclick="showTrailer('trailer-the-boys')">
+                    <img src="image/The Boys.jpg" alt="The Boys">
+                </a>
+                <p>The Boys</p>
+                 <div class="rating" data-title="The Boys">
+                <i class="fa fa-star-o" data-value="1"></i>
+                <i class="fa fa-star-o" data-value="2"></i>
+                <i class="fa fa-star-o" data-value="3"></i>
+                <i class="fa fa-star-o" data-value="4"></i>
+                <i class="fa fa-star-o" data-value="5"></i>
+                 <span class="rating-value">0/5</span>
+                </div>
+                <button class="add-cart-btn" onclick="addToCart('The Boys','image/The Boys.jpg',90)">Add to Cart</button>
+            </div>
+
+            <div class="movie-card" data-title="Money Heist">
+                <a href="javascript:void(0);" onclick="showTrailer('trailer-money-heist')">
+                    <img src="image/Money Heist.jpg" alt="Money Heist">
+                </a>
+                <p>Money Heist</p>
+                 <div class="rating" data-title="Money Heist">
+                <i class="fa fa-star-o" data-value="1"></i>
+                <i class="fa fa-star-o" data-value="2"></i>
+                <i class="fa fa-star-o" data-value="3"></i>
+                <i class="fa fa-star-o" data-value="4"></i>
+                <i class="fa fa-star-o" data-value="5"></i>
+                <span class="rating-value">0/5</span>
+                </div>
+                <button class="add-cart-btn" onclick="addToCart('Money Heist','image/Money Heist.jpg',90)">Add to Cart</button>
+            </div>
+
+           <div class="movie-card" data-title="Squid Game">
+                <a href="javascript:void(0);" onclick="showTrailer('trailer-squid-game')">
+                    <img src="image/Squid Game.jpg" alt="Squid Game">
+                </a>
+                <p>Squid Game</p>
+                <div class="rating" data-title="Squid Game">
+                <i class="fa fa-star-o" data-value="1"></i>
+                <i class="fa fa-star-o" data-value="2"></i>
+                <i class="fa fa-star-o" data-value="3"></i>
+                <i class="fa fa-star-o" data-value="4"></i>
+                <i class="fa fa-star-o" data-value="5"></i>
+                 <span class="rating-value">0/5</span>
+                </div>
+                <button class="add-cart-btn" onclick="addToCart('Squid Game','image/Squid Game.jpg',60)">Add to Cart</button>
+            </div>
+
+            <div class="movie-card" data-title="The Walking Dead">
+                <a href="javascript:void(0);" onclick="showTrailer('trailer-the-walking-dead')">
+                    <img src="image/The Walking Dead.jpg" alt="The Walking Dead">
+                </a>
+                <p>The Walking Dead</p>
+                 <div class="rating" data-title="The Walking Dead">
+                <i class="fa fa-star-o" data-value="1"></i>
+                <i class="fa fa-star-o" data-value="2"></i>
+                <i class="fa fa-star-o" data-value="3"></i>
+                <i class="fa fa-star-o" data-value="4"></i>
+                <i class="fa fa-star-o" data-value="5"></i>
+                 <span class="rating-value">0/5</span>
+                </div>
+                <button class="add-cart-btn" onclick="addToCart('The Walking Dead','image/The Walking Dead.jpg',40)">Add to Cart</button>
+            </div>
+
+            <div class="movie-card" data-title="Dexter">
+                <a href="javascript:void(0);" onclick="showTrailer('trailer-dexter')">
+                    <img src="image/Dexter.jpg" alt="Dexter">
+                </a>
+                <p>Dexter</p>
+                 <div class="rating" data-title="Dexter">
+                <i class="fa fa-star-o" data-value="1"></i>
+                <i class="fa fa-star-o" data-value="2"></i>
+                <i class="fa fa-star-o" data-value="3"></i>
+                <i class="fa fa-star-o" data-value="4"></i>
+                <i class="fa fa-star-o" data-value="5"></i>
+                <span class="rating-value">0/5</span>
+                </div>
+                <button class="add-cart-btn" onclick="addToCart('Dexter','image/Dexter.jpg',80)">Add to Cart</button>
+            </div>
+        </div>
+    </section>
+
+    <section class="cart" id="cart">
+        <button class="close-cart-btn" onclick="toggleCart()">X</button>
+        <h2>Your Cart</h2>
+        <ul id="cart-items"></ul>
+        <p id="cart-total">Total: ₹0</p>
+        <button onclick="clearCart()">Clear Cart</button>
+        <button class="Checkout" onclick="checkout()">Checkout</button>
+    </section>
+
+    <div id="trailer-interstellar" class="trailer-section">
+        <button class="close-trailer-btn" onclick="hideTrailer('trailer-interstellar')">X</button>
+        <h2>Interstellar Trailer</h2>
+        <p>A team of astronauts travels through a wormhole in search of a new habitable planet for humanity, as Earth faces an existential crisis.</p>
+        <iframe width="100%" height="500px" src="https://www.youtube.com/embed/zSWdZVtXT7E" title="Dangal Trailer" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+    </div>
+    <div id="trailer-oppenheimer" class="trailer-section">
+        <button class="close-trailer-btn" onclick="hideTrailer('trailer-oppenheimer')">X</button>
+        <h2>Oppenheimer Trailer</h2>
+        <p>The story of J. Robert Oppenheimer, the theoretical physicist who led the development of the atomic bomb, and the moral and political turmoil he faced.</p>
+        <iframe width="100%" height="500px" src="https://www.youtube.com/embed/uYPbbksJxIg" title="Dangal Trailer" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+    </div>
+    <div id="trailer-inception" class="trailer-section">
+        <button class="close-trailer-btn" onclick="hideTrailer('trailer-inception')">X</button>
+        <h2>Inception Trailer</h2>
+        <p>A thief who steals corporate secrets through dream-sharing technology is given a task to plant an idea into a CEO's mind in this mind-bending sci-fi thriller.</p>
+        <iframe width="100%" height="500px" src="https://www.youtube.com/embed/YoHD9XEInc0" title="Dangal Trailer" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+    </div>
+    <div id="trailer-titanic" class="trailer-section">
+        <button class="close-trailer-btn" onclick="hideTrailer('trailer-titanic')">X</button>
+        <h2>Titanic Trailer</h2>
+        <p>A young artist and an aristocratic woman fall in love aboard the ill-fated RMS Titanic, as their love story is tested by the ship's tragic fate.</p>
+        <iframe width="100%" height="500px" src="https://www.youtube.com/embed/kVrqfYjkTdQ" title="Dangal Trailer" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+    </div>
+    <div id="trailer-dark-knight" class="trailer-section">
+        <button class="close-trailer-btn" onclick="hideTrailer('trailer-dark-knight')">X</button>
+        <h2>The Dark Knight Trailer</h2>
+        <p>Batman faces a new enemy in the Joker, a criminal mastermind who seeks to plunge Gotham City into chaos and test its hero's moral boundaries.</p>
+        <iframe width="100%" height="500px" src="https://www.youtube.com/embed/EXeTwQWrcwY" title="Dangal Trailer" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+    </div>
+    <div id="trailer-f1" class="trailer-section">
+        <button class="close-trailer-btn" onclick="hideTrailer('trailer-f1')">X</button>
+        <h2>F1 Trailer</h2>
+        <p>A behind-the-scenes look at the world of Formula 1, following the drivers and teams as they compete in the high-octane sport.</p>
+        <iframe width="100%" height="500px" src="https://www.youtube.com/embed/8yh9BPUBbbQ" title="Dangal Trailer" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+    </div>
+    <div id="trailer-top-gun" class="trailer-section">
+        <button class="close-trailer-btn" onclick="hideTrailer('trailer-top-gun')">X</button>
+        <h2>Top Gun Trailer</h2>
+        <p>A talented but reckless fighter pilot is sent to an elite naval school, where he must prove himself and overcome personal demons to become the best of the best.</p>
+        <iframe width="100%" height="500px" src="https://www.youtube.com/embed/qSqVVswa420" title="Dangal Trailer" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+    </div>
+    <div id="trailer-john-wick" class="trailer-section">
+        <button class="close-trailer-btn" onclick="hideTrailer('trailer-john-wick')">X</button>
+        <h2>John Wick Trailer</h2>
+        <p>A legendary hitman comes out of retirement to seek revenge on the mobsters who stole his car and killed his puppy, a final gift from his late wife.</p>
+        <iframe width="100%" height="500px" src="https://www.youtube.com/embed/C0BMx-qxsP4" title="Dangal Trailer" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+    </div>
+    <div id="trailer-jurassic-world" class="trailer-section">
+        <button class="close-trailer-btn" onclick="hideTrailer('trailer-jurassic-world')">X</button>
+        <h2>Jurassic World Trailer</h2>
+        <p>A new theme park built on the original site of Jurassic Park is a success until a genetically modified hybrid dinosaur escapes, wreaking havoc on the island.</p>
+        <iframe width="100%" height="500px" src="https://www.youtube.com/embed/jan5CFWs9ic" title="Dangal Trailer" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+    </div>
+    <div id="trailer-stranger-things" class="trailer-section">
+        <button class="close-trailer-btn" onclick="hideTrailer('trailer-stranger-things')">X</button>
+        <h2>Stranger Things Trailer</h2>
+        <p>When a young boy vanishes, a small town uncovers a mystery involving secret experiments, terrifying supernatural forces, and a strange little girl.</p>
+        <iframe width="100%" height="500px" src="https://www.youtube.com/embed/iKZyYdwS3Wg" title="Dangal Trailer" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+    </div>
+    <div id="trailer-wednesday" class="trailer-section">
+        <button class="close-trailer-btn" onclick="hideTrailer('trailer-wednesday')">X</button>
+        <h2>Wednesday Trailer</h2>
+        <p>Wednesday Addams investigates a murder spree while trying to master her emerging psychic ability, as she navigates her new life at Nevermore Academy.</p>
+        <iframe width="100%" height="500px" src="https://www.youtube.com/embed/ueCc-AYUMRs" title="Dangal Trailer" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+    </div>
+    <div id="trailer-game-of-thrones" class="trailer-section">
+        <button class="close-trailer-btn" onclick="hideTrailer('trailer-game-of-thrones')">X</button>
+        <h2>Game Of Thrones Trailer</h2>
+        <p>Based on George R.R. Martin's fantasy novels, the series follows noble families fighting for control of the Iron Throne, leading to an epic struggle for power.</p>
+        <iframe width="100%" height="500px" src="https://www.youtube.com/embed/KPLWWIOCOOQ" title="Dangal Trailer" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+    </div>
+    <div id="trailer-breaking-bad" class="trailer-section">
+        <button class="close-trailer-btn" onclick="hideTrailer('trailer-breaking-bad')">X</button>
+        <h2>Breaking Bad Trailer</h2>
+        <p>A high school chemistry teacher diagnosed with cancer turns to a life of crime, producing and selling methamphetamine with a former student to secure his family's future.</p>
+        <iframe width="100%" height="500px" src="https://www.youtube.com/embed/HhesaQXLuRY" title="Dangal Trailer" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+    </div>
+    <div id="trailer-the-boys" class="trailer-section">
+        <button class="close-trailer-btn" onclick="hideTrailer('trailer-the-boys')">X</button>
+        <h2>The Boys Trailer</h2>
+        <p>A group of vigilantes sets out to take down a team of corrupt superheroes, who abuse their powers for personal gain, in this dark and satirical action series.</p>
+        <iframe width="100%" height="500px" src="https://www.youtube.com/embed/M1bhOaLV4FU" title="Dangal Trailer" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+    </div>
+    <div id="trailer-money-heist" class="trailer-section">
+        <button class="close-trailer-btn" onclick="hideTrailer('trailer-money-heist')">X</button>
+        <h2>Money Heist Trailer</h2>
+        <p>A criminal mastermind assembles a team of robbers to carry out the most ambitious heist in history: stealing billions of euros from the Royal Mint of Spain.</p>
+        <iframe width="100%" height="500px" src="https://www.youtube.com/embed/_InqQJRqGW4" title="Dangal Trailer" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+    </div>
+    <div id="trailer-squid-game" class="trailer-section">
+        <button class="close-trailer-btn" onclick="hideTrailer('trailer-squid-game')">X</button>
+        <h2>Squid Game Trailer</h2>
+        <p>Hundreds of cash-strapped contestants accept an invitation to compete in a series of children's games for a life-changing prize, unaware of the deadly consequences.</p>
+        <iframe width="100%" height="500px" src="https://www.youtube.com/embed/oqxAJKy0ii4" title="Dangal Trailer" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+    </div>
+    <div id="trailer-the-walking-dead" class="trailer-section">
+        <button class="close-trailer-btn" onclick="hideTrailer('trailer-the-walking-dead')">X</button>
+        <h2>The Walking Dead Trailer</h2>
+        <p>A group of survivors struggles to stay alive in a post-apocalyptic world overrun by flesh-eating zombies, as they face both the living and the dead.</p>
+        <iframe width="100%" height="500px" src="https://www.youtube.com/embed/sfAc2U20uyg" title="Dangal Trailer" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+    </div>
+    <div id="trailer-dexter" class="trailer-section">
+        <button class="close-trailer-btn" onclick="hideTrailer('trailer-dexter')">X</button>
+        <h2>Dexter Trailer</h2>
+        <p>A forensic expert who secretly lives a double life as a serial killer who hunts down other murderers who have escaped justice.</p>
+        <iframe width="100%" height="500px" src="https://www.youtube.com/embed/WD2jYUGDCu0" title="Dangal Trailer" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+    </div>
+
+    <script src="cart.js"></script>
+    <script src="script.js"></script>
+    <script>
+    function showTrailer(trailerId) {
+        document.getElementById(trailerId).style.display = 'block';
+    }
+    
+  function hideTrailer(trailerId) {
+    const trailer = document.getElementById(trailerId);
+    trailer.style.display = 'none';
+
+    // Find the iframe within the trailer section and pause it
+    const iframe = trailer.querySelector('iframe');
+    if (iframe) {
+        iframe.contentWindow.postMessage('{"event":"command","func":"pauseVideo"}', '*');
+    }
+}
+    </script>
+</body>
+</html>
